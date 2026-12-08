@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Http\Requests\ProductRequest;
+use App\Http\Resources\ProductResource;
 
 class ProductController extends Controller
 {
@@ -18,7 +19,7 @@ class ProductController extends Controller
         return response()->json([
             'success'=>true,
             'message'=>'Products retrieved successfully',
-            'data'=>$products
+            'data'=>ProductResource::collection($products)
         ]);
     }
 
@@ -34,7 +35,7 @@ class ProductController extends Controller
         return response()->json([
             'success'=>true,
             'message'=>'Product created successfully',
-            'data'=>$product
+            'data'=>new ProductResource($product)
         ],201);
     }
 
@@ -46,7 +47,7 @@ class ProductController extends Controller
         return response()->json([
             'success'=>true,
             'message'=>'Product retrieved successfully',
-            'data'=>$product
+            'data'=>new ProductResource($product)
         ]);
     }
 
@@ -61,7 +62,7 @@ class ProductController extends Controller
         return response()->json([
             'success'=>true,
             'message'=>'Product updated successfully',
-            'data'=>$product
+            'data'=>new ProductResource($product)
         ]);
     }
 

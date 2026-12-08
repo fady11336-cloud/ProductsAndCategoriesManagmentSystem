@@ -11,6 +11,7 @@ use App\Models\Role;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Resources\UserResource;
 use App\Mail\WelcomeMail;
+use Exception;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\Events\PasswordReset;
@@ -41,11 +42,11 @@ class AuthController extends Controller
             'message' => 'User registered successfully',
             'data' => new UserResource($user)
         ], 201);
-        
-        }catch (\Exception $e) {
+
+        }catch (Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Registration failed: ' . $e->getMessage()
+                'message' => 'Registration failed'
             ], 500);
         }
     }

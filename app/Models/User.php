@@ -49,8 +49,4 @@ class User extends Authenticatable implements JWTSubject, MustVerifyEmail
         return $this->belongsTo(Role::class);
     }
 
-    public function products()
-    {
-        return $this->hasMany(Product::class);
-    }
 }

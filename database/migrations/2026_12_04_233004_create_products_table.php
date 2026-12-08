@@ -19,7 +19,6 @@ return new class extends Migration
             $table->integer('stock_quantity');
             $table->string('product_image')->nullable();
             $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }

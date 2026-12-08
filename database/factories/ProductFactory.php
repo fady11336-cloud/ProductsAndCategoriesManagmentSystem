@@ -25,7 +25,6 @@ class ProductFactory extends Factory
             'stock_quantity' => fake()->numberBetween(1, 100),
             'product_image' => fake()->imageUrl(),
             'category_id' => Category::factory(),
-            'user_id' => User::factory(),
         ];
     }
 }

@@ -28,7 +28,6 @@ class ProductRequest extends FormRequest
             'price'=>'required|numeric',
             'stock_quantity'=>'required|integer',
             'product_image'=>'string',
-            'user_id'=>'required|exists:users,id',
             'category_id'=>'required|exists:categories,id',
         ];
     }

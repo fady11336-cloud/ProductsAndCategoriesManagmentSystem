@@ -15,13 +15,11 @@ class ProductSeeder extends Seeder
 
     public function run(): void
     {
-        $users = User::pluck('id');
         $categories = Category::pluck('id');
 
         foreach (range(1, 30) as $i) {
 
             Product::factory()->create([
-                'user_id' => $users->random(),
                 'category_id' => $categories->random(),
             ]);
         }
