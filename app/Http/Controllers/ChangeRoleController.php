@@ -16,15 +16,13 @@ class ChangeRoleController extends Controller
     {
         Gate::authorize('update', $user);
 
-        $data = $request -> validate([
-            'role'=>'required|in:admin,user',
-        ]);
-
-        $role = Role::where('name',$data['role'])->firstOrFail();
+        $role = Role::where('name','admin')->firstOrFail();
 
         $user -> update([
             'role_id' => $role->id,
         ]);
+
+        $user->refresh();
 
         return response()->json([
             'success' => true,
