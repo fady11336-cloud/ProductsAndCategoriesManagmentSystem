@@ -25,8 +25,8 @@ class ProductRequest extends FormRequest
         return [
             'name'=>'required|string',
             'description'=>'string',
-            'price'=>'required|numeric',
-            'stock_quantity'=>'required|integer',
+            'price'=>'required|numeric|min:0',
+            'stock_quantity'=>'required|integer|min:0',
             'product_image'=>'string',
             'category_id'=>'required|exists:categories,id',
         ];
