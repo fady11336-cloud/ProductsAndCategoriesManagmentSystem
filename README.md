@@ -1,6 +1,6 @@
 # Products & Categories Management System
 
-A RESTful API built with **Laravel 13** for managing products, categories, and user authentication with role-based access control.
+A RESTful API built with **Laravel 13** for managing products and categories, with JWT authentication and role-based access control.
 
 ## Features
 
@@ -22,7 +22,7 @@ A RESTful API built with **Laravel 13** for managing products, categories, and u
 - Create, Read, Update, and Delete Products (Admin only).
 - View all products.
 - View a single product.
-- Associate products with categories and users.
+- Associate products with categories.
 
 ### Categories
 - Create, Read, Update, and Delete Categories (Admin only).
@@ -40,7 +40,7 @@ A RESTful API built with **Laravel 13** for managing products, categories, and u
 
 - PHP
 - Laravel 13
-- MySQL
+- SQLite
 - JWT Authentication
 - RESTful API
 - Postman
@@ -79,10 +79,10 @@ php artisan key:generate
 
 6. Configure your database and mail settings in the `.env` file.
 
-7. Run migrations:
+7. Run database migrations and seed the database:
 
 ```bash
-php artisan migrate
+php artisan migrate --seed
 ```
 
 8. Generate the JWT secret:
